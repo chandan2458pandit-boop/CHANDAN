@@ -1,0 +1,1425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Happy Anniversary | Didi &amp; Jiju</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --night:#101827;
+  --navy:#17243a;
+  --gold:#e8c77b;
+  --cream:#fff8eb;
+  --rose:#e99aab;
+  --muted:#d8dce5;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  min-height:100vh;
+  overflow-x:hidden;
+  color:var(--cream);
+  font-family:"DM Sans",sans-serif;
+  background:radial-gradient(
+    ellipse at 50% 0%,
+    #34445e 0%,
+    #17243a 38%,
+    #0c1320 100%
+  );
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    linear-gradient(120deg,rgba(10,17,29,.86),rgba(17,27,44,.7)),
+    url("photos/chandan.jpg") center 38%/cover no-repeat;
+  filter:saturate(.72);
+}
+
+body::after {
+  content:"";
+  position:fixed;
+  inset:14px;
+  z-index:10;
+  pointer-events:none;
+  border:1px solid rgba(232,199,123,.24);
+  border-radius:22px;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+}
+
+#sky {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:7;
+  pointer-events:none;
+}
+
+.hide { display:none!important; }
+
+.ambient {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.glow {
+  position:absolute;
+  width:340px;
+  height:340px;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:.15;
+}
+
+.glow.one {
+  background:#d47d9a;
+  top:8%;
+  left:-140px;
+}
+
+.glow.two {
+  background:#d8b46b;
+  right:-160px;
+  bottom:8%;
+}
+
+.star {
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#ffe7a9;
+  box-shadow:0 0 12px #ffe7a9;
+  animation:twinkle 3s ease-in-out infinite;
+}
+
+.screen {
+  position:relative;
+  z-index:2;
+  min-height:100svh;
+  padding:56px 22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.intro-card {
+  width:min(760px,94vw);
+  padding:clamp(34px,7vw,70px) clamp(22px,6vw,64px);
+  border:1px solid rgba(232,199,123,.45);
+  border-radius:30px;
+  background:linear-gradient(
+    145deg,
+    rgba(255,255,255,.12),
+    rgba(255,255,255,.035)
+  );
+  box-shadow:0 28px 90px rgba(0,0,0,.38),
+    inset 0 1px rgba(255,255,255,.15);
+  backdrop-filter:blur(16px);
+  position:relative;
+  overflow:hidden;
+}
+
+.intro-card::before,
+.intro-card::after {
+  content:"✦";
+  position:absolute;
+  color:var(--gold);
+  opacity:.7;
+  font-size:24px;
+}
+
+.intro-card::before {
+  top:22px;
+  left:25px;
+}
+
+.intro-card::after {
+  right:25px;
+  bottom:22px;
+}
+
+.eyebrow {
+  font-size:.72rem;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:700;
+}
+
+h1 {
+  font-family:"Great Vibes",cursive;
+  font-size:clamp(4rem,10vw,7.7rem);
+  font-weight:400;
+  line-height:.95;
+  color:var(--cream);
+  margin:22px 0 8px;
+  text-shadow:0 8px 35px #0008;
+}
+
+.names {
+  font-family:"Playfair Display",serif;
+  font-size:clamp(1.15rem,3vw,1.65rem);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+
+.ornament {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  color:var(--gold);
+  margin:24px 0;
+}
+
+.ornament::before,
+.ornament::after {
+  content:"";
+  width:76px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+
+.ornament::after { transform:rotate(180deg); }
+
+.message {
+  max-width:560px;
+  margin:0 auto;
+  color:#f4eaf0;
+  font-size:clamp(1rem,2.6vw,1.14rem);
+  line-height:1.9;
+}
+
+.primary-btn,
+.soft-btn {
+  border-radius:999px;
+  padding:14px 28px;
+  font-weight:700;
+  letter-spacing:.03em;
+  transition:transform .25s,box-shadow .25s,background .25s;
+}
+
+.primary-btn {
+  margin-top:30px;
+  border:1px solid #f6dfaa;
+  color:#17243a;
+  background:linear-gradient(135deg,#f5dfa8,#d8b46b);
+  box-shadow:0 12px 32px #0005;
+}
+
+.primary-btn:hover,
+.soft-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 16px 35px #0006;
+}
+
+.primary-btn .play-icon { margin-right:8px; }
+
+#show { gap:22px; }
+
+.section-kicker {
+  font-size:.7rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+
+#frame {
+  position:relative;
+  width:min(76vw,510px);
+  height:min(59vh,570px);
+  min-height:280px;
+  padding:12px;
+  border-radius:230px 230px 28px 28px;
+  background:linear-gradient(
+    135deg,
+    #fff2b7,
+    #c99b48 28%,
+    #f9e5a7 52%,
+    #9a7031 78%,
+    #f1d88f
+  );
+  border:1px solid rgba(255,247,212,.9);
+  box-shadow:0 30px 90px #000b,
+    0 0 0 7px rgba(232,199,123,.12),
+    0 0 0 10px rgba(232,199,123,.28),
+    inset 0 0 18px #fff7;
+}
+
+#frame::before {
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid #fff9;
+  border-radius:223px 223px 22px 22px;
+  pointer-events:none;
+  z-index:3;
+}
+
+#frame img {
+  position:absolute;
+  inset:12px;
+  width:calc(100% - 24px);
+  height:calc(100% - 24px);
+  object-fit:contain;
+  background:#111827;
+  border-radius:218px 218px 17px 17px;
+  opacity:0;
+  transform:scale(.97);
+  transition:opacity .85s ease,
+    transform 1s ease,
+    filter 1s ease;
+  filter:blur(5px);
+}
+
+#frame img.on {
+  opacity:1;
+  transform:scale(1);
+  z-index:2;
+  filter:blur(0);
+  animation:photoReveal 1.15s ease both;
+}
+
+@keyframes photoReveal {
+  from {
+    transform:scale(1.045) rotate(-1deg);
+    filter:blur(5px);
+  }
+  to {
+    transform:scale(1) rotate(0);
+    filter:blur(0);
+  }
+}
+
+#cap {
+  min-height:2em;
+  font-family:"Playfair Display",serif;
+  font-size:clamp(1.1rem,3vw,1.5rem);
+  color:#fff3d6;
+  text-shadow:0 2px 15px #0008;
+}
+
+.controls {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.soft-btn {
+  padding:10px 18px;
+  border:1px solid #e8c77b88;
+  color:var(--cream);
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(8px);
+}
+
+.soft-btn:disabled {
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+.progress-wrap {
+  width:min(420px,75vw);
+  height:4px;
+  border-radius:99px;
+  background:#ffffff2b;
+  overflow:hidden;
+}
+
+#progress {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--rose),var(--gold));
+  transition:width .35s;
+}
+
+#gallery {
+  position:relative;
+  z-index:2;
+  min-height:100vh;
+  padding:72px 5vw 90px;
+  text-align:center;
+  background:linear-gradient(
+    180deg,
+    rgba(13,20,33,.15),
+    rgba(13,20,33,.88)
+  );
+}
+
+.gallery-heading {
+  font-family:"Great Vibes",cursive;
+  font-size:clamp(3rem,7vw,5.3rem);
+  font-weight:400;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+
+.gallery-sub {
+  color:var(--muted);
+  margin-bottom:36px;
+}
+
+.gallery-grid {
+  width:min(1180px,100%);
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+}
+
+.memory {
+  padding:9px 9px 15px;
+  border:1px solid #e8c77b55;
+  border-radius:17px;
+  background:rgba(255,255,255,.075);
+  box-shadow:0 12px 30px #0004;
+  transform:rotate(var(--tilt));
+  transition:transform .35s,background .35s;
+}
+
+.memory:hover {
+  transform:translateY(-7px) rotate(0) scale(1.025);
+  background:rgba(255,255,255,.14);
+  z-index:2;
+}
+
+.memory img {
+  display:block;
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  border-radius:10px;
+  background:#263348;
+}
+
+.memory span {
+  display:block;
+  padding-top:11px;
+  color:#f6e7c7;
+  font-family:"Playfair Display",serif;
+  font-size:.92rem;
+}
+
+.gallery-footer {
+  margin-top:42px;
+  color:var(--gold);
+  font-family:"Great Vibes",cursive;
+  font-size:2.5rem;
+}
+
+@keyframes twinkle {
+  50% {
+    transform:scale(2.4);
+    opacity:.35;
+  }
+}
+
+/* FLOWER SNOW ANIMATION */
+
+@keyframes flowerSnow {
+  0% {
+    transform:translate3d(0,-8vh,0) rotate(0deg);
+    opacity:0;
+  }
+  12% { opacity:.95; }
+  50% {
+    transform:translate3d(45px,52vh,0) rotate(190deg);
+  }
+  100% {
+    transform:translate3d(-35px,110vh,0) rotate(390deg);
+    opacity:0;
+  }
+}
+
+.flower-flake {
+  position:fixed;
+  top:-55px;
+  left:0;
+  z-index:6;
+  pointer-events:none;
+  font-size:var(--size,24px);
+  line-height:1;
+  filter:drop-shadow(0 3px 7px #0007);
+  animation:flowerSnow var(--duration,9s) linear forwards;
+  will-change:transform,opacity;
+}
+
+/* FINAL WISHING SCREEN */
+
+#finalWish {
+  position:relative;
+  z-index:2;
+  min-height:100svh;
+  padding:55px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:radial-gradient(
+    ellipse at center,
+    rgba(53,67,91,.7),
+    rgba(10,17,29,.94)
+  );
+}
+
+.wish-card {
+  width:min(760px,94vw);
+  padding:clamp(32px,6vw,65px);
+  border:1px solid #e8c77b88;
+  border-radius:28px;
+  background:linear-gradient(
+    145deg,
+    rgba(255,255,255,.13),
+    rgba(255,255,255,.035)
+  );
+  box-shadow:0 25px 80px #0008;
+  backdrop-filter:blur(14px);
+  animation:wishAppear 1.2s ease both;
+}
+
+.wish-title {
+  font:clamp(3.2rem,8vw,6rem)/1 'Great Vibes',cursive;
+  color:var(--gold);
+  margin:16px 0;
+}
+
+.wish-shayari {
+  font:clamp(1.05rem,2.5vw,1.25rem)/2 'Playfair Display',serif;
+  color:#fff3df;
+}
+
+.wish-sign {
+  margin-top:25px;
+  color:var(--rose);
+  font:2rem 'Great Vibes',cursive;
+}
+
+@keyframes wishAppear {
+  from {
+    opacity:0;
+    transform:translateY(28px) scale(.97);
+  }
+  to {
+    opacity:1;
+    transform:none;
+  }
+}
+
+@media(max-width:900px) {
+  .gallery-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+  }
+}
+
+@media(max-width:600px) {
+  body::after {
+    inset:7px;
+    border-radius:14px;
+  }
+
+  .screen { padding:35px 16px; }
+
+  .intro-card { border-radius:22px; }
+
+  #frame {
+    width:min(88vw,420px);
+    height:52vh;
+    min-height:260px;
+    border-radius:190px 190px 22px 22px;
+  }
+
+  #frame::before {
+    border-radius:183px 183px 16px 16px;
+  }
+
+  #frame img {
+    border-radius:178px 178px 12px 12px;
+  }
+
+  .gallery-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .soft-btn {
+    padding:10px 14px;
+    font-size:.9rem;
+  }
+}
+
+@media(orientation:landscape) and (max-height:520px) {
+  #frame {
+    height:58vh;
+    min-height:200px;
+  }
+  #show { padding:24px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+  .flower-flake,
+  #sky {
+    display:none;
+  }
+}
+
+#play {
+  text-decoration:none;
+  display:inline-block;
+}
+
+#play:hover,
+#play:focus,
+#play:active {
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient" aria-hidden="true">
+  <span class="glow one"></span>
+  <span class="glow two"></span>
+  <span class="star" style="left:12%;top:18%"></span>
+  <span class="star" style="left:78%;top:24%;animation-delay:-1s"></span>
+  <span class="star" style="left:24%;top:76%;animation-delay:-2s"></span>
+  <span class="star" style="left:88%;top:72%;animation-delay:-.5s"></span>
+</div>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main>
+
+  <!-- WELCOME SCREEN -->
+
+  <section class="screen" id="start">
+    <div class="intro-card">
+
+      <div class="eyebrow">A celebration of love</div>
+
+      <h1>Happy Anniversary</h1>
+
+      <div class="names">Didi &amp; Jiju</div>
+
+      <div class="ornament">♥</div>
+
+      <p class="message">
+        Didi aur Jiju, aapki saath ki yaadein pyaar ki kahani hain,<br>
+        har saal is rishte ki khushiyaan sitaaron ki tarah roshan rahein.<br>
+        Dil se dua hai, aapki mohabbat hamesha yun hi barkaraar rahe. ❤️
+      </p>
+
+      <a class="primary-btn" id="play" href="#show">
+        <span class="play-icon">▶</span> Begin the Memories
+      </a>
+
+    </div>
+  </section>
+
+  <!-- PHOTO SLIDESHOW -->
+
+  <section class="screen hide" id="show">
+
+    <div class="section-kicker">Your story in photographs</div>
+
+    <div id="frame" aria-label="Anniversary photo slideshow"></div>
+
+    <p id="cap" aria-live="polite"></p>
+
+    <div class="progress-wrap">
+      <div id="progress"></div>
+    </div>
+
+    <div class="controls">
+      <button class="soft-btn" id="prev" type="button">← Previous</button>
+      <button class="soft-btn" id="pause" type="button">Ⅱ Pause</button>
+      <button class="soft-btn" id="next" type="button">Next →</button>
+    </div>
+
+    <button class="soft-btn hide" id="again" type="button">
+      ↻ Replay memories
+    </button>
+
+  </section>
+
+  <!-- PHOTO GALLERY -->
+
+  <section id="gallery" class="hide">
+
+    <h2 class="gallery-heading">
+      A Lifetime of Beautiful Moments
+    </h2>
+
+    <p class="gallery-sub">
+      Little moments, endless love, and memories to treasure.
+    </p>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+
+    <div class="gallery-footer">With lots of love ♥</div>
+
+    <button class="primary-btn" id="showWishes" type="button">
+      💛 Read Your Special Wishes
+    </button>
+
+    <br>
+
+    <button class="soft-btn" id="replayGallery" type="button">
+      ↻ Watch the slideshow again
+    </button>
+
+  </section>
+
+  <!-- FINAL WISHES AND SHAYARI -->
+
+  <section id="finalWish" class="hide">
+
+    <div class="wish-card">
+
+      <div class="eyebrow">A little prayer for your forever</div>
+
+      <h2 class="wish-title">Wishing You Both</h2>
+
+      <div class="ornament">♥</div>
+
+      <p class="wish-shayari">
+        Har subah aapke chehre par muskaan khilti rahe,<br>
+        Har shaam pyaar ki roshni se sajti rahe.<br>
+        Zindagi ke har mod par ek-doosre ka saath mile,<br>
+        Aapki jodi yunhi hamesha khushiyon se bhari rahe. ❤️
+      </p>
+
+      <p class="wish-sign">
+        Happy Anniversary, Didi &amp; Jiju!
+      </p>
+
+      <button class="primary-btn" id="backToMemories" type="button">
+        ↻ Relive Your Memories
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+
+// ======================================
+// 1. YOUR PHOTOS
+// ======================================
+
+const photos = [
+
+  "photos/WhatsApp Image 2026-12-12 at 6.30.00 PM.jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.01 PM (1).jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.01 PM.jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.02 PM (1).jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.02 PM.jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.03 PM.jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.04 PM (1).jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.04 PM (2).jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.04 PM.jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.05 PM (1).jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.05 PM (2).jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.05 PM.jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.06 PM (1).jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.06 PM (2).jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.06 PM.jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.07 PM (1).jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.30.07 PM.jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.36.00 PM.jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.36.01 PM (1).jpeg",
+  "photos/WhatsApp Image 2026-12-12 at 6.36.01 PM.jpeg",
+
+  "photos/memory-01.jpg",
+  "photos/memory-02.jpg",
+  "photos/memory-03.jpg",
+  "photos/memory-04.jpg",
+  "photos/memory-05.jpg",
+  "photos/memory-06.jpg",
+  "photos/memory-07.jpg",
+  "photos/memory-08.jpg",
+  "photos/memory-09.jpg",
+  "photos/memory-10.jpg",
+  "photos/memory-11.jpg",
+  "photos/memory-12.jpg",
+  "photos/memory-13.jpg",
+  "photos/memory-14.jpg"
+
+];
+
+
+// ======================================
+// 2. PHOTO CAPTIONS
+// ======================================
+
+const captions = [
+
+  "Happy Anniversary, Didi & Jiju ❤️",
+  "Saat phere, saat vachan — forever together",
+  "Aapki jodi sabse pyaari ✨❤️",
+  "Har tyohaar, har khushi — saath saath ❤️",
+  "Didi, ekdum queen 👑",
+  "Jiju ka swag 😎",
+  "Chhoti si khushi, bada sa pyaar",
+  "Hamesha yun hi muskurate rahiye 💛"
+
+];
+
+
+// ======================================
+// 3. SELECT HTML ELEMENTS
+// ======================================
+
+const $ = id => document.getElementById(id);
+
+const startScreen = $("start");
+const showScreen = $("show");
+const gallery = $("gallery");
+
+const frame = $("frame");
+const caption = $("cap");
+const progress = $("progress");
+
+
+// ======================================
+// 4. LOAD SLIDESHOW PHOTOS
+// ======================================
+
+const images = photos.map((src,index) => {
+
+  const img = new Image();
+
+  img.src = src;
+  img.alt = `Anniversary memory ${index+1}`;
+
+  img.addEventListener("error",() => {
+    console.error("Image not found:",src);
+  });
+
+  frame.appendChild(img);
+
+  return img;
+
+});
+
+
+// ======================================
+// 5. CREATE PHOTO GALLERY
+// ======================================
+
+$("galleryGrid").replaceChildren();
+
+photos.forEach((src,index) => {
+
+  const card = document.createElement("figure");
+
+  card.className = "memory";
+
+  card.style.setProperty(
+    "--tilt",
+    `${index%2===0 ? -1.3 : 1.3}deg`
+  );
+
+  const img = new Image();
+
+  img.src = src;
+  img.alt = `Memory ${index+1}`;
+
+  const label = document.createElement("span");
+
+  label.textContent = [
+    "A special moment",
+    "Together is beautiful",
+    "Forever memories"
+  ][index%3];
+
+  card.append(img,label);
+
+  $("galleryGrid").appendChild(card);
+
+});
+
+
+// ======================================
+// 6. BACKGROUND MUSIC
+// ======================================
+
+const audio = new Audio(
+  "music/Happy Anniversary Song Hindi _ Anniversary Wishes Song in Hindi _ Universal Anniversary Music.mp3"
+);
+
+audio.loop = true;
+audio.volume = 0.55;
+
+
+// ======================================
+// 7. SLIDESHOW SETTINGS
+// ======================================
+
+let current = 0;
+let timer = null;
+let paused = false;
+
+const SLIDE_MS = 3500;
+
+
+// ======================================
+// 8. UPDATE PHOTO
+// ======================================
+
+function updateSlide() {
+
+  images.forEach((img,index) => {
+
+    img.classList.toggle("on",index===current);
+
+  });
+
+  caption.textContent =
+    captions[current%captions.length];
+
+  progress.style.width =
+    `${((current+1)/images.length)*100}%`;
+
+  $("prev").disabled = current===0;
+
+  $("next").textContent =
+    current===images.length-1 ? "Finish →" : "Next →";
+
+}
+
+
+// ======================================
+// 9. SLIDESHOW TIMER
+// ======================================
+
+function stopTimer() {
+
+  clearTimeout(timer);
+  timer=null;
+
+}
+
+function scheduleNext() {
+
+  stopTimer();
+
+  if(!paused) {
+    timer=setTimeout(nextSlide,SLIDE_MS);
+  }
+
+}
+
+
+// ======================================
+// 10. NEXT PHOTO
+// ======================================
+
+function nextSlide() {
+
+  if(current<images.length-1) {
+
+    current++;
+
+    updateSlide();
+
+    scheduleNext();
+
+  } else {
+
+    finishShow();
+
+  }
+
+}
+
+
+// ======================================
+// 11. PREVIOUS PHOTO
+// ======================================
+
+function previousSlide() {
+
+  if(current>0) {
+
+    current--;
+
+    updateSlide();
+
+    scheduleNext();
+
+  }
+
+}
+
+
+// ======================================
+// 12. FINISH SLIDESHOW
+// ======================================
+
+function finishShow() {
+
+  stopTimer();
+
+  showScreen.classList.add("hide");
+
+  gallery.classList.remove("hide");
+
+  $("again").classList.add("hide");
+
+  audio.pause();
+
+  stopFireworks();
+
+  startFireworks();
+
+}
+
+
+// ======================================
+// 13. START ANNIVERSARY CELEBRATION
+// ======================================
+
+function begin() {
+
+  stopTimer();
+
+  current=0;
+  paused=false;
+
+  $("pause").textContent="Ⅱ Pause";
+
+  startScreen.classList.add("hide");
+
+  gallery.classList.add("hide");
+
+  $("finalWish").classList.add("hide");
+
+  showScreen.classList.remove("hide");
+
+  $("again").classList.add("hide");
+
+  updateSlide();
+
+  audio.currentTime=0;
+
+  audio.play().catch(error => {
+    console.log("Audio playback was not started:",error);
+  });
+
+  scheduleNext();
+
+  startFireworks();
+
+}
+
+
+// ======================================
+// 14. PAUSE AND RESUME
+// ======================================
+
+function togglePause() {
+
+  paused=!paused;
+
+  $("pause").textContent =
+    paused ? "▶ Resume" : "Ⅱ Pause";
+
+  if(paused) {
+
+    stopTimer();
+
+    audio.pause();
+
+  } else {
+
+    audio.play().catch(()=>{});
+
+    scheduleNext();
+
+  }
+
+}
+
+
+// ======================================
+// 15. BUTTON EVENTS
+// ======================================
+
+$("play").addEventListener("click",event => {
+
+  event.preventDefault();
+
+  begin();
+
+});
+
+$("again").addEventListener("click",begin);
+
+$("replayGallery").addEventListener("click",begin);
+
+$("next").addEventListener("click",nextSlide);
+
+$("prev").addEventListener("click",previousSlide);
+
+$("pause").addEventListener("click",togglePause);
+
+
+// ======================================
+// 16. FLOWER SNOWFALL ANIMATION
+// ======================================
+
+const flowerSymbols = [
+  "🌸",
+  "🌼",
+  "🌺",
+  "❀",
+  "✿",
+  "🌷"
+];
+
+function makePetal() {
+
+  if(
+    document.hidden ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  const flake = document.createElement("span");
+
+  flake.className = "flower-flake";
+
+  flake.textContent =
+    flowerSymbols[
+      Math.floor(Math.random()*flowerSymbols.length)
+    ];
+
+  flake.style.left =
+    (Math.random()*100)+"vw";
+
+  flake.style.setProperty(
+    "--size",
+    (15+Math.random()*20)+"px"
+  );
+
+  flake.style.setProperty(
+    "--duration",
+    (7+Math.random()*7)+"s"
+  );
+
+  document.body.appendChild(flake);
+
+  flake.addEventListener(
+    "animationend",
+    () => flake.remove(),
+    {once:true}
+  );
+
+}
+
+setInterval(makePetal,280);
+
+
+// ======================================
+// 17. COLOURFUL FIREWORKS / CRACKERS
+// ======================================
+
+const canvas = $("sky");
+
+const ctx = canvas.getContext("2d");
+
+let sparks = [];
+
+function resizeCanvas() {
+
+  const dpr = Math.min(
+    window.devicePixelRatio||1,
+    2
+  );
+
+  canvas.width =
+    Math.floor(window.innerWidth*dpr);
+
+  canvas.height =
+    Math.floor(window.innerHeight*dpr);
+
+  canvas.style.width =
+    window.innerWidth+"px";
+
+  canvas.style.height =
+    window.innerHeight+"px";
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+}
+
+window.addEventListener("resize",resizeCanvas);
+
+resizeCanvas();
+
+
+// ======================================
+// 18. FIREWORK BURST
+// ======================================
+
+function burst(
+  x=Math.random()*window.innerWidth,
+  y=70+Math.random()*window.innerHeight*.45
+) {
+
+  const hue = Math.random()*360;
+
+  for(let i=0;i<90;i++) {
+
+    const angle =
+      (Math.PI*2*i/90)+(Math.random()-.5)*.12;
+
+    const speed =
+      1.2+Math.random()*5.5;
+
+    sparks.push({
+
+      x,
+      y,
+
+      oldX:x,
+      oldY:y,
+
+      dx:Math.cos(angle)*speed,
+      dy:Math.sin(angle)*speed,
+
+      life:1,
+
+      decay:.009+Math.random()*.008,
+
+      hue:hue+(Math.random()*30-15),
+
+      size:1.2+Math.random()*2
+
+    });
+
+  }
+
+}
+
+
+// ======================================
+// 19. DRAW FIREWORKS
+// ======================================
+
+function draw() {
+
+  ctx.clearRect(
+    0,
+    0,
+    window.innerWidth,
+    window.innerHeight
+  );
+
+  sparks = sparks.filter(p => p.life>0);
+
+  for(const p of sparks) {
+
+    p.oldX=p.x;
+    p.oldY=p.y;
+
+    p.x+=p.dx;
+    p.y+=p.dy;
+
+    p.dy+=.035;
+    p.dx*=.992;
+
+    p.life-=p.decay;
+
+    ctx.beginPath();
+
+    ctx.moveTo(p.oldX,p.oldY);
+
+    ctx.lineTo(p.x,p.y);
+
+    ctx.strokeStyle =
+      `hsla(${p.hue},100%,70%,${Math.max(0,p.life)})`;
+
+    ctx.lineWidth=p.size;
+
+    ctx.shadowBlur=10;
+
+    ctx.shadowColor =
+      `hsla(${p.hue},100%,65%,.85)`;
+
+    ctx.stroke();
+
+  }
+
+  ctx.shadowBlur=0;
+
+  requestAnimationFrame(draw);
+
+}
+
+draw();
+
+
+// ======================================
+// 20. AUTOMATIC FIREWORKS
+// ======================================
+
+let fireworkTimer=null;
+
+function startFireworks() {
+
+  if(fireworkTimer) return;
+
+  // Opening fireworks
+
+  for(let i=0;i<5;i++) {
+
+    setTimeout(() => {
+
+      burst(
+        window.innerWidth*(.15+Math.random()*.7),
+        window.innerHeight*(.1+Math.random()*.42)
+      );
+
+    },i*380);
+
+  }
+
+  // Continuous celebration fireworks
+
+  fireworkTimer=setInterval(() => {
+
+    if(!document.hidden) {
+
+      burst(
+        window.innerWidth*(.1+Math.random()*.8),
+        window.innerHeight*(.1+Math.random()*.45)
+      );
+
+    }
+
+  },1600);
+
+}
+
+function stopFireworks() {
+
+  clearInterval(fireworkTimer);
+
+  fireworkTimer=null;
+
+}
+
+
+// ======================================
+// 21. FIREWORKS ON SCREEN CLICK
+// ======================================
+
+document.addEventListener("visibilitychange",() => {
+
+  if(document.hidden) {
+
+    stopFireworks();
+
+  } else if(
+    !showScreen.classList.contains("hide") ||
+    !gallery.classList.contains("hide") ||
+    !$("finalWish").classList.contains("hide")
+  ) {
+
+    startFireworks();
+
+  }
+
+});
+
+window.addEventListener("pointerdown",event => {
+
+  if(
+    !showScreen.classList.contains("hide") ||
+    !gallery.classList.contains("hide") ||
+    !$("finalWish").classList.contains("hide")
+  ) {
+
+    burst(event.clientX,event.clientY);
+
+  }
+
+});
+
+
+// ======================================
+// 22. SPECIAL ANNIVERSARY WISHES
+// ======================================
+
+$("showWishes").addEventListener("click",() => {
+
+  gallery.classList.add("hide");
+
+  $("finalWish").classList.remove("hide");
+
+  startFireworks();
+
+});
+
+
+// ======================================
+// 23. REPLAY MEMORIES
+// ======================================
+
+$("backToMemories").addEventListener("click",() => {
+
+  $("finalWish").classList.add("hide");
+
+  begin();
+
+});
+
+</script>
+
+</body>
+</html>
